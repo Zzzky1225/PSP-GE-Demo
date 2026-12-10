@@ -1,13 +1,38 @@
 # GE Demo — PSP GE（Graphics Engine）脚本化渲染实验
 
+[![build](https://github.com/Zzzky1225/PSP-GE-Demo/actions/workflows/build.yml/badge.svg)](https://github.com/Zzzky1225/PSP-GE-Demo/actions/workflows/build.yml)
+[![license](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
 把 PSP 的 GE 当成一台"指令机器"：EBOOT 只负责程序外壳（HUD / 输入 / 帧统计 / 状态机），
 所有场景内容都写成 GE 指令脚本，打包在外部文件 `MAPS.BIN` 里。改场景不用重编 EBOOT，
-换一个 bin 按 SELECT+START 就能热重读。
+换一个 bin 按 `SELECT + START` 就能热重读。
 
 - 平台：PSP-1000/2000/3000（自制固件或 PPSSPP 均可），PSP SDK（pspdev）
 - 语言：C（C89/C99 均可），无第三方依赖
 - 版本：1.0（v4.x 及更早均为测试期版本）
-- 输出：`EBOOT.PBP`（约 470KB，其中大头是顶点表）+ `MAPS.BIN`（约 22KB）
+- 输出：`EBOOT.PBP`（约 470KB，大头是顶点表）+ `MAPS.BIN`（约 22KB）
+
+## 预览
+
+| SYNTHWAVE | MEGATOR | CUBEFLD |
+|---|---|---|
+| ![](docs/preview/synthwave.png) | ![](docs/preview/megator.png) | ![](docs/preview/cubefield.png) |
+
+| SPECULAR | BEZIER | STENCILHOLE |
+|---|---|---|
+| ![](docs/preview/specular.png) | ![](docs/preview/bezier.png) | ![](docs/preview/stencilhole.png) |
+
+截图里的 HUD 是程序自带的调试信息（仿 Minecraft F3），按住 START 0.8 秒可整体隐藏。
+
+## 下载
+
+不想装工具链就直接取现成构建：[Releases](https://github.com/Zzzky1225/PSP-GE-Demo/releases) 里有两个文件，
+拷到记忆棒同一目录即可运行：
+
+```
+ms0:/PSP/GAME/GE_DEMO/EBOOT.PBP
+ms0:/PSP/GAME/GE_DEMO/MAPS.BIN
+```
 
 ## 功能
 
@@ -171,12 +196,21 @@ v4 是旧格式（无 ntextures/纹理块），加载器仍然接受。
 ## 目录
 
 ```
-src/            EBOOT 源码（main / gfx / scenes / tex + 生成的头文件）
-tools/          MAPS.BIN 打包与探针工具
+src/                  EBOOT 源码（main / gfx / scenes / tex + 生成的头文件）
+tools/                MAPS.BIN 打包与探针工具
+docs/preview/         README 预览截图
 docs/DEVELOPMENT.md   开发手册（包格式、指令语义、历次修正与验收记录）
+.github/workflows/    CI：pspdev 容器内编译，产物上传 artifact
 ```
 
+## 已知限制
+
+- 主要在 PPSSPP 上验证；真机 PSP-3000 的模板缓冲、T8 CLUT、像素掩码语义仍在确认中。
+- GE 没有用户裁剪面，`52` 号故意留空。
+- 纹理边长必须是 2 的幂且 ≤ 512，加载器会拒绝不合规的包。
+- EBOOT 约 470KB，占用主要来自 `mdl_torus`（110KB）与 `mdl_sphere`（83KB）的顶点表。
 
 ## 许可
-GNU General Public License v3.0 Copyright (C) 2026 Zzzky
+
+GNU General Public License v3.0，版权行 `Copyright (C) 2026 Zzzky1225`，全文见 `LICENSE`。
 衍生作品必须以同一许可证开源；与 pspdev/pspsdk（BSD 系）链接不冲突。
