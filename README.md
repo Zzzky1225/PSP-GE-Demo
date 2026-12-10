@@ -176,16 +176,7 @@ tools/          MAPS.BIN 打包与探针工具
 docs/DEVELOPMENT.md   开发手册（包格式、指令语义、历次修正与验收记录）
 ```
 
-## 已知限制
-
-- 只在 PPSSPP 上验证过；真机 PSP-3000 的模板缓冲、T8 CLUT、像素掩码语义尚未逐一确认。
-- GE 没有用户裁剪面，`52` 号故意留空。
-- 纹理边长必须是 2 的幂且 ≤ 512，加载器会拒绝不合规的包。
-- EBOOT 约 470KB，占用主要来自 `mdl_torus`（110KB）与 `mdl_sphere`（83KB）的顶点表。
-
 
 ## 许可
-
-GNU General Public License v3.0（GPL-3.0）。仓库创建时在 GitHub 的 "Choose a license" 里选
-"GNU General Public License v3.0" 即可自动生成 `LICENSE`，版权行填 `Copyright (C) 2026 Zzzky`。
+GNU General Public License v3.0 Copyright (C) 2026 Zzzky
 衍生作品必须以同一许可证开源；与 pspdev/pspsdk（BSD 系）链接不冲突。
