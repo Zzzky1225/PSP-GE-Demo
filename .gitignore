@@ -1,0 +1,7 @@
+*.o
+*.elf
+*.PBP
+*.pbp
+*.bin
+build/
+__pycache__/
