@@ -1,0 +1,27 @@
+name: build
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  psp:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build EBOOT
+        run: |
+          export PATH="/usr/local/pspdev/bin:$PATH"
+          make
+      - name: build MAPS.BIN
+        run: python3 tools/scene_builder.py
+      - name: check artifacts
+        run: |
+          test -f EBOOT.PBP
+          test -f build/maps.bin
+          ls -l EBOOT.PBP build/maps.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ge-demo
+          path: |
+            EBOOT.PBP
+            build/maps.bin
