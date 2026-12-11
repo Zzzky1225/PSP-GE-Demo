@@ -9,9 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: install python3
-        run: |
-          apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3
+        run: apk add --no-cache python3
       - name: build EBOOT
         run: |
           export PATH="/usr/local/pspdev/bin:$PATH"
